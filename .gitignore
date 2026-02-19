@@ -1,0 +1,7 @@
+*.exe
+snapshots*
+Log_Files
+*.copy*
+.DS_Store
+__pycache__
+tjob.*

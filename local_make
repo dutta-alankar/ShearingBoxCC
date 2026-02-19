@@ -1,0 +1,12 @@
+# If you want to debug the code, especially when seg faults occur
+# You can also choose the debug.defs from the configuration
+CFLAGS        += -g # -O0 -Wall -Wno-unused-but-set-variable -Wno-unused-variable
+
+HDF5_LIB      = /mpcdf/soft/SLE_15/packages/skylake/hdf5/gcc_10-10.3.0-openmpi_4-4.0.7/1.12.0
+INCLUDE_DIRS += -I$(HDF5_LIB)/include
+LDFLAGS      += -L$(HDF5_LIB)/lib -lhdf5 -lz
+CFLAGS       += -DUSE_HDF5
+OBJ          +=  hdf5_io.o
+OBJ		     +=  apply_boost.o
+HEADERS      +=  local_pluto.h
+HEADERS      +=  local_gvars.h

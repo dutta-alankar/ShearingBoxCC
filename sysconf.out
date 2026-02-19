@@ -1,0 +1,12 @@
+USER           = adutt
+WORKING_DIR    = /freya/ptmp/mpa/adutt/shBoxCC/sBoxCC
+SYSTEM_NAME    = Linux
+NODE_NAME      = freya03
+RELEASE        = 6.4.0-150600.23.73-default
+ARCH           = x86_64
+BYTE_ORDER     = little
+VERSION        = #1 SMP PREEMPT_DYNAMIC Tue Oct  7 08:43:02 UTC 2025 (46f6a23)
+PLUTO_DIR      = /freya/ptmp/mpa/adutt/shBoxCC/sBoxCC/PLUTO
+PLUTO_VERSION  = 4.4
+C_COMPILER     = gcc
+MPI_C_COMPILER = mpicc
