@@ -6,7 +6,40 @@ Created on Tue Feb 10 23:25:59 2026
 """
 import numpy as np
 from scipy.interpolate import interp1d
+from scipy.special import lambertw
+from scipy.integrate import quad
 from McGaughGalaxyModel import McGaughGalaxyModel
+
+def calculate_delta_z(z0, v_ini, b, omega):
+    """
+    Calculates max displacement delta_z = z_max - z0 using Lambert W.
+    """
+    # Calculate the argument X for the Lambert W function
+    # X = [(2 * b^2 * v_ini^2 / omega^2) + 2*b*z0 - 1] * exp(2*b*z0 - 1)
+    exponent_term = 2 * b * z0 - 1
+    pre_factor = (2 * b**2 * v_ini**2) / (omega**2) + 2 * b * z0 - 1
+    X = pre_factor * np.exp(exponent_term)
+    
+    # Use the principal branch (k=0) because z_max > 0
+    w_val = lambertw(X, k=0).real
+    
+    # delta_z = (1/2b) * W(X) - z0 + 1/2b
+    delta_z = (1 / (2 * b)) * w_val - z0 + (1 / (2 * b))
+    return delta_z
+
+def velocity_inv(z, z0, v_ini, b, omega):
+    """
+    Returns 1/v_z as a function of z.
+    """
+    # Derived from: v^2 = v_ini^2 * exp(-2b(z-z0)) - (omega^2/b) * [...]
+    term_exp = np.exp(-2 * b * (z - z0))
+    v_sq = (v_ini**2 * term_exp - 
+            (omega**2 / b) * ((z - 1/(2*b)) - (z0 - 1/(2*b)) * term_exp))
+    
+    # Avoid division by zero at the very end of the integral (z = z_max)
+    if v_sq <= 0:
+        return np.inf
+    return 1.0 / np.sqrt(v_sq)
 
 ## useful constants
 yr = 365 * 24 * 60**2
@@ -39,7 +72,7 @@ AZ  = 30.0
 # Set the simulation parameters
 chi  = 100
 mach = 1.5
-tcoolmBtcc = 0.1
+tcoolmBtcc = 0.5
 Tcl = 2.0e+04 # K
 metallicity = 1.0 # ZSun
 gamma = 5/3.
@@ -98,7 +131,18 @@ v_total_at_r_query = model.get_v_total(r_query)
 cs_hot = np.sqrt(gamma*kB*Twind/(mu*mp))/(km/s) # km/s
 scale_H = np.sqrt(2)*cs_hot/omega_at_r_query # kpc
 
-print(f"OMEGA  = {((omega_at_r_query*km/s/kpc)/(UNIT_VELOCITY/UNIT_LENGTH)):.2e} code")
+damping_b = (3/4)/(chi*Rcl)*UNIT_LENGTH # code units
+omega_code = (omega_at_r_query*km/s/kpc)/(UNIT_VELOCITY/UNIT_LENGTH)
+height_ini = height_along_galaxy_disc* kpc / UNIT_LENGTH
+delta_z = calculate_delta_z(height_ini, vwind/UNIT_VELOCITY, damping_b, omega_code)
+# 2. Integrate 1/v(z) from z0 to z_max to find t_max
+# We use a small epsilon or rely on quad's handling of singularities 
+# because v(z_max) = 0.
+t_max, error = quad(velocity_inv, 
+                    height_ini, height_ini + delta_z, 
+                    args=(height_ini, vwind/UNIT_VELOCITY, damping_b, omega_code)) # code units
+
+print(f"OMEGA  = {omega_code:.2e} code")
 print(f"q   = {q_at_r_query:.2e}")
 print(f"v_circ = {((v_total_at_r_query*km/s)/UNIT_VELOCITY):.2e} code")
 print(f"height = {((height_along_galaxy_disc*kpc)/UNIT_LENGTH):.2e} code")
@@ -107,3 +151,6 @@ print(f"cs_back = {cs_hot:.2e} km/s = {(cs_hot*(km/s)/UNIT_VELOCITY):.2e} code")
 print(f"Rcl = {Rcl/pc:.2e} pc")
 bal_H = vwind/((omega_at_r_query*km/s/kpc)) # cm
 print(f"ballistic height = {bal_H/pc:.2e} pc = {bal_H/UNIT_LENGTH:.2e} code")
+print(f"delta_z = {delta_z*UNIT_LENGTH/pc:.2e} pc = {delta_z:.2e} code units")
+print(f"z_max = {(height_ini + delta_z)*UNIT_LENGTH/pc:.2e} pc = {(height_ini + delta_z):.2e} code units")
+print(f"t_max = {(t_max*(UNIT_LENGTH/UNIT_VELOCITY)/Myr):.2f} Myr = {t_max:.2f} code units")
