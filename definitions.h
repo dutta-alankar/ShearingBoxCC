@@ -3,8 +3,8 @@
 #define  GEOMETRY                       CARTESIAN
 #define  BODY_FORCE                     VECTOR
 #define  COOLING                        TABULATED
-#define  RECONSTRUCTION                 LINEAR
-#define  TIME_STEPPING                  RK2
+#define  RECONSTRUCTION                 PARABOLIC
+#define  TIME_STEPPING                  RK3
 #define  NTRACER                        1
 #define  PARTICLES                      NO
 #define  USER_DEF_PARAMETERS            4
@@ -23,7 +23,7 @@
 #define  ROTATING_FRAME                 NO
 // #define  DIVB_CONTROL                   CONSTRAINED_TRANSPORT
 #define  TEST_STABILITY                 NO
-#define  FLOOR_FLUIDS                   NO
+#define  FLOOR_FLUIDS                   YES
 
 /* -- user-defined parameters (labels) -- */
 
@@ -46,12 +46,12 @@
 /* [End] user-defined constants (do not change this line) */
 
 #define UNIT_DENSITY                    3.090e-27
-#define UNIT_LENGTH                     4.734e+20
+#define UNIT_LENGTH                     9.467e+19
 #define UNIT_VELOCITY                   3.171e+07
 
 /* Parameters for the shearing box model (see shearingbox.h) */
 /**< The shear parameter, \f$\DS q = -\HALF\frac{d\log\Omega^2}{d\log R} \f$. */
 #define SB_Q                            1.03
 /**< Disk local orbital frequency \f$ \Omega_0 = \Omega(R_0)\f$.  */
-#define SB_OMEGA                        1.92e-02
+#define SB_OMEGA                        3.85e-03
 #define BOOST                           NO

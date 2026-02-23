@@ -1,4 +1,3 @@
-#if BOOST != NO
 #include "pluto.h"
 #include "local_pluto.h"
 
@@ -89,4 +88,3 @@ void ApplyBoost (const Data *d, double dt, timeStep *Dts, Grid *grid)
   g_boost_travel += g_vz_ini_frame*dt;
   return ;
 }
-#endif

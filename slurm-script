@@ -6,7 +6,7 @@
 #SBATCH --job-name="shBCC"
 #
 # Number of nodes and MPI tasks per node:
-#SBATCH --nodes=8
+#SBATCH --nodes=16
 #SBATCH --ntasks-per-node=40
 #
 #SBATCH --mail-type=NONE
@@ -15,7 +15,7 @@
 # Partition
 #SBATCH --partition=p.24h
 # Wall clock limit:
-#SBATCH --time=00-00:29:58
+#SBATCH --time=00-23:59:58
 
 # Load compiler and MPI modules with explicit version specifications,
 # consistently with the versions used to build the executable.
@@ -27,7 +27,7 @@ export OUTPUT_LOC=$SLURM_SUBMIT_DIR/snapshots
 export LOG_LOC=$SLURM_SUBMIT_DIR/Log_Files
 export PROG="./pluto.exe" 
 
-export ARGS="" #"-h5restart 1"
+export ARGS="" #"-restart 1"
 
 mkdir -p $LOG_LOC
 mkdir -p $OUTPUT_LOC

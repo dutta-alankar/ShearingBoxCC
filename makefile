@@ -71,12 +71,15 @@ CFLAGS +=  -DSHEARINGBOX
 #   Additional_header_files_here   ! dont change this line
 # ---------------------------------------------------------
 
+HEADERS += ppm_coeffs.h
 
 # ---------------------------------------------------------
 #   Additional_object_files_here   ! dont change this line
 # ---------------------------------------------------------
 
-OBJ += plm_states.o
+# OBJ += plm_states.o
+OBJ += ppm_states.o
+OBJ += ppm_coeffs.o
 OBJ += rk_step.o
 OBJ += update_stage.o
 include $(SRC)/HD/makefile

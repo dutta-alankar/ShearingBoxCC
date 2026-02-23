@@ -129,7 +129,7 @@ void InitDomain (Data *d, Grid *grid)
 
   double g_minCoolingTemp = g_inputParam[TCL];
   #if FLOOR_FLUIDS != NO
-  double nmin     = 1.0e-06;
+  double nmin     = 1.0e-08; /* minimum number density in cm^-3 */
   g_smallDensity  = (nmin*((CONST_mp*mu)/UNIT_DENSITY));
   g_smallPressure = (nmin*g_minCoolingTemp*CONST_kB)/(UNIT_DENSITY*pow(UNIT_VELOCITY,2));
   #endif
